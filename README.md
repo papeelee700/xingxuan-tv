@@ -1,16 +1,74 @@
-# 星选 TV
+<p align="center">
+  <img src="docs/images/banner.jpg" alt="星选 TV：精选 GitHub 上的 Android TV 应用，让电视机变得无比好玩" width="100%">
+</p>
 
-精选 GitHub 上的 Android TV 应用，按 tvOS App Store 的交互与视觉（浅色）呈现，一键从项目的 GitHub Releases 下载、校验、安装和更新。
+<h1 align="center">星选 TV</h1>
 
-- 设计稿：[星选 TV · 界面设计](https://claude.ai/artifact/7AtCzmPvXoFrLufLMvxhb4)（浅色那一行是开发依据）
-- 技术栈：Kotlin · Jetpack Compose（foundation，无 Material）· OkHttp · Coil 3 · kotlinx.serialization
-- 最低 Android 8.0（API 26），在当贝 DBB3 Pro（Android 9 / armv7）上调试
+<p align="center"><b>精选 GitHub 上的 Android TV 应用，让电视机变得无比好玩。</b></p>
+
+<p align="center">
+  <a href="https://github.com/papeelee700/xingxuan-tv/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/papeelee700/xingxuan-tv?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=0a84ff"></a>
+  <img alt="Android TV 8.0+" src="https://img.shields.io/badge/Android%20TV-8.0%2B-34c759">
+  <img alt="80 款精选应用" src="https://img.shields.io/badge/%E7%B2%BE%E9%80%89%E5%BA%94%E7%94%A8-80%20%E6%AC%BE-ff9f0a">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-8e8e93"></a>
+</p>
+
+<p align="center">
+  <a href="https://ghfast.top/https://github.com/papeelee700/xingxuan-tv/releases/latest/download/xingxuan-tv.apk"><b>国内加速下载</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/papeelee700/xingxuan-tv/releases/latest/download/xingxuan-tv.apk">GitHub 下载</a>
+  &nbsp;·&nbsp;
+  <a href="#安装">安装教程</a>
+</p>
+
+GitHub 上藏着一大批好玩的电视应用：没有广告的 YouTube 和 B 站客户端，把书房电脑里的游戏串流到客厅的 Moonlight，
+自建家庭影院的 Jellyfin，开箱即玩的复古游戏模拟器……可它们散落在各个仓库里，国内下载慢，挑安装包还得分清 CPU 架构。
+**星选 TV 把它们一款款挑出来，配上中文介绍和截图，装进一个拿遥控器就能逛的应用商店。**
+
+<p align="center"><img src="docs/images/home.jpg" alt="星选 TV 首页" width="100%"></p>
+
+## 电视还能这么玩
+
+| 专题 | 装上之后 |
+|---|---|
+| **客厅变游戏厅** | Moonlight、Artemis 把 PC 游戏串流到大屏；Lemuroid、Flycast、Azahar 等模拟器接上手柄就能玩 |
+| **告别片头广告** | SmartTube、BBLL、NewPipe 等清爽的大屏客户端 |
+| **自建家庭影院** | Jellyfin 全家桶，NOVA 等本地、局域网播放器 |
+| **电视工具箱** | LocalSend 隔空传文件，TV Bro 浏览器、电视输入法、文件管理 |
+| **换一块干净桌面** | GenTV 等没有开机广告的电视桌面 |
+
+## 为什么用星选 TV
+
+- **80 款精挑细选**：每款都有中文简介、截图和分类，7 个专题合集，还有 GitHub Star 排行和最近更新。
+- **一键安装，自动更新**：自动挑对 CPU 架构的安装包，下载、校验、安装一气呵成；装过的应用出了新版本会提醒你。
+- **国内也下得动**：默认走加速镜像，下载后按 GitHub 提供的 SHA-256 逐字节校验，镜像没法掉包。
+- **原汁原味的开源应用**：安装包直接来自各项目自己的 GitHub Releases，星选 TV 不修改、不二次打包。
+- **为遥控器而生**：参照 tvOS App Store 的大屏交互，焦点清晰、动效细腻；内存小的老盒子会自动切到轻量模式。
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/collections.jpg" alt="专题合集"></td>
+    <td width="50%"><img src="docs/images/detail.jpg" alt="应用详情"></td>
+  </tr>
+  <tr>
+    <td align="center">专题合集：一类应用一次装齐</td>
+    <td align="center">详情页：简介、Star、版本、大小一目了然</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/games.jpg" alt="游戏分类"></td>
+    <td width="50%"><img src="docs/images/charts.jpg" alt="Star 排行与分区"></td>
+  </tr>
+  <tr>
+    <td align="center">分类浏览：影音、游戏、工具</td>
+    <td align="center">Star 排行、游戏专区、最近更新</td>
+  </tr>
+</table>
 
 ## 安装
 
 第一次需要手动安装，之后星选 TV 会自己检查新版本并提示更新。
 
-**下载**（约 4 MB，Android 8.0 及以上的电视 / 盒子）
+**下载**（约 5 MB，Android 8.0 及以上的电视 / 盒子）
 
 - 国内加速：<https://ghfast.top/https://github.com/papeelee700/xingxuan-tv/releases/latest/download/xingxuan-tv.apk>
 - GitHub：<https://github.com/papeelee700/xingxuan-tv/releases/latest/download/xingxuan-tv.apk>
@@ -51,6 +109,10 @@
 ---
 
 以下是开发文档。
+
+- 技术栈：Kotlin · Jetpack Compose（foundation，无 Material）· OkHttp · Coil 3 · kotlinx.serialization
+- 最低 Android 8.0（API 26），在当贝 DBB3 Pro（Android 9 / armv7）上调试
+- README 配图在 `docs/images/`：截图是真机 `adb exec-out screencap -m 0 -p` 截的 1920×1080，顶部横幅由 HTML 渲染。
 
 ## 目录
 

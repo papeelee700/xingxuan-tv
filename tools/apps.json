@@ -477,6 +477,7 @@
     },
     {
       "id": "gentv", "repo": "Elaine-Lynn/GenTV", "name": "GenTV", "category": "launcher",
+      "banner": "tools/brand/apps/gentv-banner.png",
       "skipShots": ["project-cover"],
       "subtitle": "没有广告的电视桌面，手机就能装",
       "description": "免费开源的安卓电视桌面，去掉开机广告和推荐位。配套手机应用可以给电视装应用、清理预装软件和当遥控器，还带儿童观看管控。",

@@ -549,10 +549,16 @@ def build_app(app, tmpdir):
     entry.update({k: info.get(k) for k in ("packageName", "versionCode", "versionName", "minSdk", "tvReady")})
     entry["release"] = release_entry(rel, assets, probe, lib_abis)
 
-    # ---- tile art: TV banner > adaptive icon layers > legacy icon > owner avatar
+    # ---- tile art: "banner" in apps.json (new artwork not in a release yet) > TV banner > adaptive icon layers
+    #      > legacy icon > owner avatar
     tile, source = None, ""
     try:
-        if info.get("banner") and info["banner"].lower().endswith((".png", ".webp", ".jpg")):
+        if app.get("banner"):
+            raw = Image.open(os.path.join(ROOT, app["banner"])).convert("RGBA")
+            os.makedirs(os.path.join(ROOT, "tools", ".cache"), exist_ok=True)
+            raw.save(os.path.join(ROOT, "tools", ".cache", f"{app['id']}-banner.png"))
+            tile, source = tile_from_banner(raw), "banner"
+        if tile is None and info.get("banner") and info["banner"].lower().endswith((".png", ".webp", ".jpg")):
             raw = load_img(z, info["banner"])
             os.makedirs(os.path.join(ROOT, "tools", ".cache"), exist_ok=True)
             raw.save(os.path.join(ROOT, "tools", ".cache", f"{app['id']}-banner.png"))
