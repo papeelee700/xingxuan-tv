@@ -5762,8 +5762,14 @@
  ],
  "featured": [
   {
+   "app": "gentv",
+   "eyebrow": "本周焦点 · 电视桌面",
+   "headline": "开机直达你的应用，没有广告和推荐位。",
+   "hero": "hero/gentv.jpg"
+  },
+  {
    "app": "moonlight",
-   "eyebrow": "本周焦点 · 游戏串流",
+   "eyebrow": "编辑推荐 · 游戏串流",
    "headline": "把书房里的 PC 游戏，串流到客厅大屏。",
    "hero": "hero/moonlight.jpg"
   },
@@ -5789,6 +5795,7 @@
   }
  ],
  "picks": [
+  "gentv",
   "smarttube",
   "jellyfin",
   "localsend",
