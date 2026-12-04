@@ -12,3 +12,4 @@ dist/
 analytics.properties
 .kotlin/
 *.pem
+ops/

@@ -333,9 +333,13 @@ Release 建好后脚本把版本信息写进 `update/latest.json`（标签、说
 电视上的星选 TV **每次启动**都去取，所以改内容不用发新版 APK（APK 只在功能代码改动时用 `tools/release.sh` 发）：
 
 1. 编辑 `tools/apps.json`（加应用要写对 `include` 的 APK 文件名规则）
-2. `tools/publish_catalog.sh <id…>`：先跑 `build_catalog.py`（不写 id 就全量；`--no-build` 跳过），
-   再把 `catalog.json` 和 `tiles/`、`ambient/`、`hero/` 复制到 `catalog/`，写上 `schemaVersion` 和 `minAppVersion`，
-   提交并推送到 `main`，最后请求 jsDelivr 刷新改过的文件
+2. `tools/publish_catalog.sh <id…>`：
+   - 先拉取仓库，用 `tools/sync_live.py` 把线上目录里每日刷新的 Star 数和新版本同步回打包的目录（发布不会把它们倒退回旧数据）；
+   - 再跑 `build_catalog.py <id…>` 重建这几款（不写 id 就全量，约 8 分钟；`--no-build` 不联网重建）；
+   - 然后 `build_catalog.py --curation`（不联网）把 `apps.json` 的文案、轮播、精选、专题应用到目录，并去掉已删除的应用及其图片；
+   - 最后复制到 `catalog/`、写上 `schemaVersion` 和 `minAppVersion`、签名、更新 README 里的应用数，
+     把 `catalog/`、`apps.json`、打包的目录和 README 一起提交推送，并请求 jsDelivr 刷新改过的文件。
+   只改了文案或编排时用 `tools/publish_catalog.sh --no-build`；新加的应用先单独 `python3 tools/build_catalog.py <id>` 确认 `tv=True`。
 3. 电视下次启动就是新目录（可以先打开 `https://cdn.jsdelivr.net/gh/papeelee700/xingxuan-tv@main/catalog/catalog.json` 核对）
 
 脚本要求项目目录是这个仓库的 git 检出（origin 指向它）并有推送权限，否则直接退出，不动任何文件。

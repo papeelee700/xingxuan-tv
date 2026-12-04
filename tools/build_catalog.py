@@ -16,6 +16,8 @@ For every curated app in tools/apps.json this script:
 Output goes to app/src/main/assets/{catalog.json,tiles/,ambient/,hero/}.
 Usage:  python3 tools/build_catalog.py [app_id ...]
         python3 tools/build_catalog.py --artwork [app_id ...]   # heroes + ambients only
+        python3 tools/build_catalog.py --curation               # offline: apply apps.json's texts, featured,
+                                                                # picks and collections; drop apps no longer listed
 """
 import colorsys, io, json, os, re, subprocess, sys, tempfile, zipfile, datetime, urllib.error, urllib.parse, urllib.request
 
@@ -642,6 +644,45 @@ class build_lock:
         self.f.close()
 
 
+TEXT_KEYS = ("name", "category", "subtitle", "description", "supports")
+
+
+def apply_curation():
+    """Offline: bring the bundled catalog in line with apps.json's curation without touching GitHub. Texts and the
+    home-page arrangement come from apps.json; apps no longer listed are dropped (with their tile / backdrop / hero
+    images); apps listed but never built are reported (build them with `build_catalog.py <id>`)."""
+    spec = json.load(open(os.path.join(os.path.dirname(__file__), "apps.json")))
+    out_path = os.path.join(ASSETS, "catalog.json")
+    cat = json.load(open(out_path))
+    built = {a["id"]: a for a in cat["apps"]}
+    apps, unbuilt = [], []
+    for app in spec["apps"]:
+        e = built.get(app["id"])
+        if not e:
+            unbuilt.append(app["id"])
+            continue
+        e.update({k: app[k] for k in TEXT_KEYS if k in app})
+        apps.append(e)
+    ids = {a["id"] for a in apps}
+    dropped = sorted(set(built) - ids)
+    for gone in dropped:
+        for folder in ("tiles", "ambient", "hero"):
+            f = os.path.join(ASSETS, folder, f"{gone}.jpg")
+            if os.path.exists(f):
+                os.remove(f)
+    cat.update({
+        "apps": apps,
+        "featured": [f for f in spec["featured"] if f["app"] in ids],
+        "picks": [p for p in spec["picks"] if p in ids],
+        "collections": [{**c, "apps": [a for a in c["apps"] if a in ids]} for c in spec["collections"]],
+    })
+    save_catalog(cat, out_path)
+    check_catalog(cat)
+    print(f"curation applied: {len(apps)} apps" + (f", dropped {' '.join(dropped)}" if dropped else "")
+          + (f"; NOT BUILT (run build_catalog.py {' '.join(unbuilt)}): {' '.join(unbuilt)}" if unbuilt else ""))
+    return 1 if unbuilt else 0
+
+
 def rebuild_artwork(only):
     """Re-pick heroes and re-render ambients for the bundled catalog, without reading any APK."""
     spec = {a["id"]: a for a in json.load(open(os.path.join(os.path.dirname(__file__), "apps.json")))["apps"]}
@@ -664,6 +705,8 @@ def main():
         return retile_from_cache()
     if sys.argv[1:2] == ["--artwork"]:
         return rebuild_artwork(set(sys.argv[2:]))
+    if sys.argv[1:] == ["--curation"]:
+        sys.exit(apply_curation())
     spec = json.load(open(os.path.join(os.path.dirname(__file__), "apps.json")))
     only = set(sys.argv[1:])
     out_path = os.path.join(ASSETS, "catalog.json")

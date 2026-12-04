@@ -3,7 +3,7 @@
 #
 #   tools/publish_catalog.sh                  # 先全量重建目录（python3 tools/build_catalog.py），再发布
 #   tools/publish_catalog.sh moonlight nova   # 只重建这几款应用，再发布
-#   tools/publish_catalog.sh --no-build       # 不重建，直接发布 app/src/main/assets 里现有的目录
+#   tools/publish_catalog.sh --no-build       # 不联网重建，只把 apps.json 的文案和编排应用到现有目录后发布（日常运营用这个）
 #   MIN_APP_VERSION=7 tools/publish_catalog.sh --no-build   # 只给 versionCode ≥ 7 的星选 TV 用（目录用了新功能时）
 #
 # 需要：项目目录是 papeelee700/xingxuan-tv 的 git 仓库（origin 指向它），gh 里登录了 papeelee700（tools/owner.sh：只以它的身份提交和推送）。
@@ -19,11 +19,16 @@ MIN_APP_VERSION=${MIN_APP_VERSION:-5}   # 5 = 第一个会读远程目录的版�
 
 python3 -c 'import sys; sys.path.insert(0, "tools"); import sign_json; sys.exit(0 if sign_json.have_key() else 1)' \
   || { echo "没有目录签名密钥 ~/.xingxuan/catalog-signing.pem：电视只认签过名的目录"; exit 1; }
-if [[ ${1:-} == --no-build ]]; then shift; else python3 tools/build_catalog.py "$@"; fi
-
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "这里还不是 git 仓库：先 git init 并把 origin 设成 https://github.com/$REPO"; exit 1; }
 git remote get-url origin 2>/dev/null | grep -q "$REPO" || { echo "origin 不是 $REPO（当前：$(git remote get-url origin 2>/dev/null || echo 无)）"; exit 1; }
-source tools/owner.sh && owner_setup   # 铁律：只以 papeelee700 的身份提交和推送
+source tools/owner.sh && owner_setup   # 铁律：只以 papeelee700 的身份提交和推送（build_catalog 的 gh 调用也用它）
+# 先拿到线上最新的 catalog/（GitHub Actions 每天会刷新它），下面合并时以它的实时数据为准
+git pull -q --rebase --autostash origin main
+python3 tools/sync_live.py   # 线上目录的 Star 数和新版本同步回本地，发布时不会被旧数据覆盖
+
+if [[ ${1:-} == --no-build ]]; then shift; else python3 tools/build_catalog.py "$@"; fi
+# apps.json 里的文案、轮播、精选、专题、删掉的应用，都在这一步落到打包的目录上（不联网）
+python3 tools/build_catalog.py --curation
 (( MIN_APP_VERSION <= CODE )) || echo "提示：MIN_APP_VERSION=$MIN_APP_VERSION 高于当前 versionCode $CODE，现在装着的版本都会忽略这份目录。"
 
 # catalog/ = 生成的目录 + 磁贴 / 模糊底图 / 主视觉图，路径和 APK 里一致（电视有同名的打包图片就用本地的）
@@ -41,11 +46,13 @@ json.dump(d, open(dst, "w"), ensure_ascii=False, separators=(",", ":"))
 print(f"目录：{len(d['apps'])} 款应用，{len(d.get('collections', []))} 个专题，minAppVersion={min_app}")
 EOF
 python3 tools/sign_json.py catalog/catalog.json   # 电视只认签过名的目录（SignedJson.kt）
+python3 tools/readme_counts.py                     # README 里的应用数、专题数跟着目录走
 
-git add -A catalog
-if git diff --cached --quiet -- catalog; then echo "catalog/ 没有变化，无需发布"; exit 0; fi
+# 精选清单和打包的目录（下个 APK 带的那份）随目录一起提交，三者保持一致
+git add -A catalog "$ASSETS" tools/apps.json README.md
+if git diff --cached --quiet -- catalog "$ASSETS" tools/apps.json README.md; then echo "目录没有变化，无需发布"; exit 0; fi
 CHANGED=$(git diff --cached --name-only -- catalog)
-git commit -q -m "catalog: $(date '+%Y-%m-%d %H:%M') 更新精选目录" -- catalog
+git commit -q -m "catalog: $(date '+%Y-%m-%d %H:%M') 更新精选目录" -- catalog "$ASSETS" tools/apps.json README.md
 # GitHub Actions 每天会推送刷新后的 catalog.json（.github/workflows/refresh-catalog.yml）：先合并，冲突时以这次发布的为准
 git pull -q --rebase --autostash -X theirs origin main
 git push -q origin HEAD:main
