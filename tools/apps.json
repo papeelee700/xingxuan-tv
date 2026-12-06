@@ -563,6 +563,13 @@
       "include": "^GlassTV-Launcher-universal\\.apk$"
     },
     {
+      "id": "growquiz", "repo": "1zzzzzlll/GrowQuizLauncher", "name": "宝贝成长桌面", "category": "launcher",
+      "subtitle": "到点出题的儿童学习桌面",
+      "description": "给孩子用的电视桌面：按家长设定的间隔全屏出题，答对才回到动画片。内置 3 万多道离线题，家长用手机打开局域网管理台调年龄、间隔和休息时长。会接管桌面，适合有孩子的家庭。",
+      "supports": ["remote"],
+      "include": "^GrowQuiz-v[0-9.]+\\.apk$"
+    },
+    {
       "id": "aerialviews", "repo": "theothernt/AerialViews", "name": "Aerial Views", "category": "screensaver",
       "subtitle": "航拍视频屏保",
       "description": "受 Apple TV 启发的屏保，播放 4K 航拍视频，也可以放你自己的视频和照片。",
@@ -593,6 +600,6 @@
     {"id": "toolbox", "title": "电视工具箱", "subtitle": "传文件、上网、打字，一次装齐", "colors": ["#C26A12", "#F2B04A"], "apps": ["localsend", "tvbro", "leankeyboard", "matvt", "flicky", "materialfiles", "miracast", "tailscale", "castbay", "casthub"]},
     {"id": "aggregator", "title": "影视聚合", "subtitle": "自带壳、自己配源的影视播放器", "colors": ["#5A2A82", "#B07AE0"], "apps": ["tvboxosc", "webhtv", "oriontv", "selenetv", "libretv", "cloudstream", "nuviotv", "wuplay"]},
     {"id": "shortdrama", "title": "躺着刷短剧", "subtitle": "红果短剧搬上大屏", "colors": ["#B23A1E", "#F2925A"], "apps": ["hongguotv", "hongguo", "duanjuzhijia", "hgtv"]},
-    {"id": "launchers", "title": "换一块干净桌面", "subtitle": "告别开机广告的第三方桌面", "colors": ["#1F5E8C", "#6FB6E8"], "apps": ["gentv", "aerialtv", "halotv", "freemytv", "couchtv", "tigris", "ltvlauncher", "marcotv", "glasstv"]}
+    {"id": "launchers", "title": "换一块干净桌面", "subtitle": "告别开机广告的第三方桌面", "colors": ["#1F5E8C", "#6FB6E8"], "apps": ["gentv", "aerialtv", "halotv", "freemytv", "couchtv", "tigris", "ltvlauncher", "marcotv", "glasstv", "growquiz"]}
   ]
 }
