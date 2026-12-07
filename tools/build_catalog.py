@@ -396,7 +396,10 @@ def pick_artwork(spec, entry):
     # `skipShots` in apps.json: path fragments of repo pictures that pass the filters but aren't the app's interface
     # (a logo splash, a project cover, a marketing slide, a frame of someone else's video).
     skip = spec.get("skipShots", [])
-    for path in shot_candidates(paths):
+    # `shots` in apps.json: repo paths of the screenshots to use, in order — for repos that keep them somewhere
+    # the guess above doesn't look (e.g. docs/home.jpg).
+    picks = [p for p in spec.get("shots", []) if p in paths] or shot_candidates(paths)
+    for path in picks:
         if any(s in path for s in skip):
             continue
         img = fetch_image(entry["id"], repo, branch, path)
@@ -665,11 +668,13 @@ def apply_curation():
         apps.append(e)
     ids = {a["id"] for a in apps}
     dropped = sorted(set(built) - ids)
-    for gone in dropped:
-        for folder in ("tiles", "ambient", "hero"):
-            f = os.path.join(ASSETS, folder, f"{gone}.jpg")
-            if os.path.exists(f):
-                os.remove(f)
+    # Sweep every image whose app is no longer listed — not only apps dropped right now: a subset build
+    # (build_catalog.py <id>) also drops unlisted apps from catalog.json but leaves their images behind.
+    for folder in ("tiles", "ambient", "hero"):
+        d = os.path.join(ASSETS, folder)
+        for name in (os.listdir(d) if os.path.isdir(d) else []):
+            if name.endswith(".jpg") and name[:-4] not in ids:
+                os.remove(os.path.join(d, name))
     cat.update({
         "apps": apps,
         "featured": [f for f in spec["featured"] if f["app"] in ids],

@@ -48,11 +48,11 @@ EOF
 python3 tools/sign_json.py catalog/catalog.json   # 电视只认签过名的目录（SignedJson.kt）
 python3 tools/readme_counts.py                     # README 里的应用数、专题数跟着目录走
 
-# 精选清单和打包的目录（下个 APK 带的那份）随目录一起提交，三者保持一致
-git add -A catalog "$ASSETS" tools/apps.json README.md
-if git diff --cached --quiet -- catalog "$ASSETS" tools/apps.json README.md; then echo "目录没有变化，无需发布"; exit 0; fi
+# 精选清单、打包的目录（下个 APK 带的那份）和手工配的磁贴图随目录一起提交，保持一致
+git add -A catalog "$ASSETS" tools/apps.json tools/brand/apps README.md
+if git diff --cached --quiet -- catalog "$ASSETS" tools/apps.json tools/brand/apps README.md; then echo "目录没有变化，无需发布"; exit 0; fi
 CHANGED=$(git diff --cached --name-only -- catalog)
-git commit -q -m "catalog: $(date '+%Y-%m-%d %H:%M') 更新精选目录" -- catalog "$ASSETS" tools/apps.json README.md
+git commit -q -m "catalog: $(date '+%Y-%m-%d %H:%M') 更新精选目录" -- catalog "$ASSETS" tools/apps.json tools/brand/apps README.md
 # GitHub Actions 每天会推送刷新后的 catalog.json（.github/workflows/refresh-catalog.yml）：先合并，冲突时以这次发布的为准
 git pull -q --rebase --autostash -X theirs origin main
 git push -q origin HEAD:main
