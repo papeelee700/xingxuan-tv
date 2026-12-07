@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T02:51:37Z",
+ "generatedAt": "2026-12-07T13:41:34Z",
  "apps": [
   {
    "id": "smarttube",
@@ -5994,6 +5994,64 @@
    "hero": null,
    "heroSource": "",
    "screenshotSource": ""
+  },
+  {
+   "id": "leancast",
+   "repo": "addozhang/leancast",
+   "name": "LeanCast",
+   "category": "tool",
+   "subtitle": "极简无广告的投屏接收",
+   "description": "把电视变成 DLNA 投屏接收器：在哔哩哔哩、爱奇艺、腾讯视频、优酷等 App 里点投屏，即可全屏硬解播放，遥控器能快进、调倍速。没有广告、不用账号，安卓 5 的老盒子也能装。",
+   "supports": [
+    "remote"
+   ],
+   "owner": "addozhang",
+   "stars": 202,
+   "forks": 17,
+   "openIssues": 1,
+   "license": "Apache-2.0",
+   "language": "Kotlin",
+   "pushedAt": "2026-12-06T13:40:13Z",
+   "repoDescription": "Ad-free DLNA / UPnP cast receiver for Android TV · 极简无广告投屏接收器",
+   "homepage": "https://solocraft.app/leancast",
+   "defaultBranch": "main",
+   "releaseCount": 14,
+   "prerelease": false,
+   "include": "^LeanCast-[0-9.]+\\.apk$",
+   "packageName": "app.solocraft.leancast",
+   "versionCode": 19,
+   "versionName": "0.3.7",
+   "minSdk": 21,
+   "tvReady": true,
+   "release": {
+    "tag": "v0.3.7",
+    "name": "v0.3.7",
+    "publishedAt": "2026-12-06T13:43:06Z",
+    "prerelease": false,
+    "url": "https://github.com/addozhang/leancast/releases/tag/v0.3.7",
+    "notes": [],
+    "assets": [
+     {
+      "name": "LeanCast-0.3.7.apk",
+      "size": 5523509,
+      "url": "https://github.com/addozhang/leancast/releases/download/v0.3.7/LeanCast-0.3.7.apk",
+      "sha256": "cf13b821402e17ae5c150b6a853abd10e42f44da122a9c744d6670ec1baae156",
+      "abis": []
+     }
+    ]
+   },
+   "tile": "tiles/leancast.jpg",
+   "tileSource": "adaptive",
+   "color": "#2F7CC9",
+   "colorDark": "#15375A",
+   "screenshots": [
+    "https://cdn.jsdelivr.net/gh/addozhang/leancast@main/docs/screenshots/main-en.png",
+    "https://cdn.jsdelivr.net/gh/addozhang/leancast@main/docs/screenshots/player-osd-en.png"
+   ],
+   "ambient": "ambient/leancast.jpg",
+   "hero": "https://cdn.jsdelivr.net/gh/addozhang/leancast@main/docs/screenshots/main-en.png",
+   "heroSource": "repo",
+   "screenshotSource": "repo"
   }
  ],
  "featured": [
@@ -6115,7 +6173,8 @@
     "miracast",
     "tailscale",
     "castbay",
-    "casthub"
+    "casthub",
+    "leancast"
    ]
   },
   {
@@ -6171,6 +6230,22 @@
     "marcotv",
     "glasstv",
     "growquiz"
+   ]
+  },
+  {
+   "id": "music",
+   "title": "客厅听歌",
+   "subtitle": "自建曲库和在线音乐，搬上大屏",
+   "colors": [
+    "#1D6B45",
+    "#5CCB8E"
+   ],
+   "apps": [
+    "nori",
+    "jellybox",
+    "massdroid",
+    "flow",
+    "md3music"
    ]
   }
  ]
