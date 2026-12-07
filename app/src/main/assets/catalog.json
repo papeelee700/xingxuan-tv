@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07T13:41:34Z",
+ "generatedAt": "2026-12-07T14:05:48Z",
  "apps": [
   {
    "id": "smarttube",
@@ -240,77 +240,6 @@
    "colorDark": "#203558",
    "screenshots": [],
    "ambient": "ambient/wholphin.jpg",
-   "hero": null,
-   "heroSource": "",
-   "screenshotSource": ""
-  },
-  {
-   "id": "dune",
-   "repo": "Sam42a/DUNE",
-   "name": "DUNE",
-   "category": "video",
-   "subtitle": "Jellyfin 第三方电视客户端",
-   "description": "面向安卓电视的 Jellyfin 第三方客户端，适合想换个界面风格的 Jellyfin 用户。",
-   "supports": [
-    "remote"
-   ],
-   "owner": "Sam42a",
-   "stars": 965,
-   "forks": 45,
-   "openIssues": 60,
-   "license": "GPL-2.0",
-   "language": "Kotlin",
-   "pushedAt": "2026-01-21T13:28:56Z",
-   "repoDescription": "Dune is a Jellyfin Android tv Client ",
-   "homepage": "",
-   "defaultBranch": "master",
-   "releaseCount": 8,
-   "prerelease": false,
-   "include": "^Dune\\.androidtv-.*-release\\.apk$",
-   "packageName": "Dune.enhanced.tv",
-   "versionCode": 1,
-   "versionName": "0.1.1",
-   "minSdk": 21,
-   "tvReady": true,
-   "release": {
-    "tag": "v0.1.1",
-    "name": "v0.1.1",
-    "publishedAt": "2025-12-23T21:04:23Z",
-    "prerelease": false,
-    "url": "https://github.com/Sam42a/DUNE/releases/tag/v0.1.1",
-    "notes": [
-     "What's New",
-     "Add additional channels to the Android TV Launcher by @colino17 in",
-     "docs: minor README wording and consistency by @whoopsi-daisy in",
-     "Other changes",
-     "Add episode selector to playback overlay, Shortcut to browse and play current item's episodes during playback",
-     "user preference to enable or disable hardware acceleration for video decoding",
-     "'Because you watched ' recommendations in the home screen, can be enabled or disabled",
-     "letter filter Side bar in the the Library Screen",
-     "preference option to include series in home carousel",
-     "add logo and titles as fallback in the carousel"
-    ],
-    "assets": [
-     {
-      "name": "Dune.androidtv-0.1.1-release.apk",
-      "size": 35586113,
-      "url": "https://github.com/Sam42a/DUNE/releases/download/v0.1.1/Dune.androidtv-0.1.1-release.apk",
-      "sha256": "19a1b0faae71c219ad40c32f3fa2210f895c466efa532f260e58bfc418a65423",
-      "abis": [
-       "arm64-v8a",
-       "armeabi-v7a",
-       "x86",
-       "x86_64"
-      ]
-     }
-    ]
-   },
-   "tile": "tiles/dune.jpg",
-   "tileSource": "adaptive",
-   "color": "#867F88",
-   "colorDark": "#3C393D",
-   "screenshots": [],
-   "ambient": "ambient/dune.jpg",
    "hero": null,
    "heroSource": "",
    "screenshotSource": ""
@@ -6052,6 +5981,72 @@
    "hero": "https://cdn.jsdelivr.net/gh/addozhang/leancast@main/docs/screenshots/main-en.png",
    "heroSource": "repo",
    "screenshotSource": "repo"
+  },
+  {
+   "id": "luma",
+   "repo": "0xProbabillity/luma-tv",
+   "name": "Luma",
+   "category": "launcher",
+   "subtitle": "安静的 tvOS 风格电视桌面",
+   "description": "仿 tvOS 的第三方电视桌面：常用应用大卡片、动态壁纸随日夜变换，顶部可翻看继续观看、天气和正在播放。没有广告、推荐位和统计，不需要账号。",
+   "supports": [
+    "remote"
+   ],
+   "owner": "0xProbabillity",
+   "stars": 263,
+   "forks": 29,
+   "openIssues": 5,
+   "license": "MIT",
+   "language": "Java",
+   "pushedAt": "2026-12-06T18:17:54Z",
+   "repoDescription": "A calm, tvOS-inspired home screen for Android TV and Google TV. No ads, no tracking.",
+   "homepage": "",
+   "defaultBranch": "main",
+   "releaseCount": 10,
+   "prerelease": false,
+   "include": "^luma-tv\\.apk$",
+   "packageName": "dev.luma.tv",
+   "versionCode": 36,
+   "versionName": "2.8.1",
+   "minSdk": 26,
+   "tvReady": true,
+   "release": {
+    "tag": "v2.8.1",
+    "name": "Luma 2.8.1",
+    "publishedAt": "2026-12-06T18:17:55Z",
+    "prerelease": false,
+    "url": "https://github.com/0xProbabillity/luma-tv/releases/tag/v2.8.1",
+    "notes": [
+     "Air Mouse on the phone remote now follows your hand.",
+     "Air Mouse. Turn the phone and the pointer moves sideways; tilt it and it moves up and down. Before, the phone's motion was read along the wrong axes, so the poi",
+     "Languages. The demo speaks your language too, the Language setting explains itself better, and Arabic lines up properly.",
+     "Install: Luma 2.8 updates itself to this version. For an older Luma, adb install -r luma-tv.apk updates it in place and keeps your settings. For a new install, "
+    ],
+    "assets": [
+     {
+      "name": "luma-tv.apk",
+      "size": 8357859,
+      "url": "https://github.com/0xProbabillity/luma-tv/releases/download/v2.8.1/luma-tv.apk",
+      "sha256": "e9dd6d30dcaf898371ccd531433a3770e1980bf5dd616bc14543f6b0bc4c28b8",
+      "abis": []
+     }
+    ]
+   },
+   "tile": "tiles/luma.jpg",
+   "tileSource": "banner",
+   "color": "#1D3346",
+   "colorDark": "#0D161F",
+   "screenshots": [
+    "https://cdn.jsdelivr.net/gh/0xProbabillity/luma-tv@main/docs/home.jpg",
+    "https://cdn.jsdelivr.net/gh/0xProbabillity/luma-tv@main/docs/widgets.jpg",
+    "https://cdn.jsdelivr.net/gh/0xProbabillity/luma-tv@main/docs/scenes.jpg",
+    "https://cdn.jsdelivr.net/gh/0xProbabillity/luma-tv@main/docs/inputs.jpg",
+    "https://cdn.jsdelivr.net/gh/0xProbabillity/luma-tv@main/docs/christmas.jpg"
+   ],
+   "ambient": "ambient/luma.jpg",
+   "hero": "https://cdn.jsdelivr.net/gh/0xProbabillity/luma-tv@main/docs/home.jpg",
+   "heroSource": "repo",
+   "screenshotSource": "repo"
   }
  ],
  "featured": [
@@ -6143,7 +6138,6 @@
    "apps": [
     "jellyfin",
     "wholphin",
-    "dune",
     "streamyfin",
     "nova",
     "ghosten",

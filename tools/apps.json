@@ -23,13 +23,6 @@
       "include": "^Wholphin(-armeabi-v7a|-arm64-v8a)?\\.apk$"
     },
     {
-      "id": "dune", "repo": "Sam42a/DUNE", "name": "DUNE", "category": "video",
-      "subtitle": "Jellyfin 第三方电视客户端",
-      "description": "面向安卓电视的 Jellyfin 第三方客户端，适合想换个界面风格的 Jellyfin 用户。",
-      "supports": ["remote"],
-      "include": "^Dune\\.androidtv-.*-release\\.apk$"
-    },
-    {
       "id": "streamyfin", "repo": "streamyfin/streamyfin", "name": "Streamyfin", "category": "video",
       "subtitle": "现代风格的 Jellyfin 客户端",
       "description": "基于 Expo 构建的 Jellyfin 客户端，提供单独的电视版安装包。安装包体积较大，下载需要一些时间。",
@@ -596,6 +589,15 @@
       "description": "把电视变成 DLNA 投屏接收器：在哔哩哔哩、爱奇艺、腾讯视频、优酷等 App 里点投屏，即可全屏硬解播放，遥控器能快进、调倍速。没有广告、不用账号，安卓 5 的老盒子也能装。",
       "supports": ["remote"],
       "include": "^LeanCast-[0-9.]+\\.apk$"
+    },
+    {
+      "id": "luma", "repo": "0xProbabillity/luma-tv", "name": "Luma", "category": "launcher",
+      "banner": "tools/brand/apps/luma-banner.png",
+      "shots": ["docs/home.jpg", "docs/widgets.jpg", "docs/scenes.jpg", "docs/inputs.jpg", "docs/christmas.jpg"],
+      "subtitle": "安静的 tvOS 风格电视桌面",
+      "description": "仿 tvOS 的第三方电视桌面：常用应用大卡片、动态壁纸随日夜变换，顶部可翻看继续观看、天气和正在播放。没有广告、推荐位和统计，不需要账号。",
+      "supports": ["remote"],
+      "include": "^luma-tv\\.apk$"
     }
   ],
   "featured": [
@@ -609,7 +611,7 @@
   "collections": [
     {"id": "gameroom", "title": "客厅变游戏厅", "subtitle": "串流、模拟器，接上手柄就能玩", "colors": ["#2B3F8C", "#5B7BE0"], "apps": ["moonlight", "artemis", "lemuroid", "flycast", "supertuxkart", "azahar", "xstreaming", "pixelwheels", "nightjar"]},
     {"id": "noads", "title": "告别片头广告", "subtitle": "YouTube、B 站的清爽大屏客户端", "colors": ["#B0213A", "#F06A7E"], "apps": ["smarttube", "bbll", "bv", "meetubetv", "tizentube", "tubehaus", "flow"]},
-    {"id": "hometheater", "title": "自建家庭影院", "subtitle": "Jellyfin 全家桶与本地播放器", "colors": ["#0E7C74", "#7A5BC4"], "apps": ["jellyfin", "wholphin", "dune", "streamyfin", "nova", "ghosten", "moonfin", "litefin", "chaichaiemby", "jellybox", "immichtv", "mzdkplayer"]},
+    {"id": "hometheater", "title": "自建家庭影院", "subtitle": "Jellyfin 全家桶与本地播放器", "colors": ["#0E7C74", "#7A5BC4"], "apps": ["jellyfin", "wholphin", "streamyfin", "nova", "ghosten", "moonfin", "litefin", "chaichaiemby", "jellybox", "immichtv", "mzdkplayer"]},
     {"id": "toolbox", "title": "电视工具箱", "subtitle": "传文件、上网、打字，一次装齐", "colors": ["#C26A12", "#F2B04A"], "apps": ["localsend", "tvbro", "leankeyboard", "matvt", "flicky", "materialfiles", "miracast", "tailscale", "castbay", "casthub", "leancast"]},
     {"id": "aggregator", "title": "影视聚合", "subtitle": "自带壳、自己配源的影视播放器", "colors": ["#5A2A82", "#B07AE0"], "apps": ["tvboxosc", "webhtv", "oriontv", "selenetv", "libretv", "cloudstream", "nuviotv", "wuplay"]},
     {"id": "shortdrama", "title": "躺着刷短剧", "subtitle": "红果短剧搬上大屏", "colors": ["#B23A1E", "#F2925A"], "apps": ["hongguotv", "hongguo", "duanjuzhijia", "hgtv"]},
