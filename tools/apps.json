@@ -598,6 +598,14 @@
       "description": "仿 tvOS 的第三方电视桌面：常用应用大卡片、动态壁纸随日夜变换，顶部可翻看继续观看、天气和正在播放。没有广告、推荐位和统计，不需要账号。",
       "supports": ["remote"],
       "include": "^luma-tv\\.apk$"
+    },
+    {
+      "id": "plume", "repo": "aradhyas8/Plume_Launcher", "name": "Plume", "category": "launcher",
+      "shots": ["docs/home-dunes-dark-frosted.png", "docs/home-whale-light-frosted.png", "docs/home-moonlit-dark-clear.png", "docs/readme/live-home.jpg", "docs/readme/library.jpg"],
+      "subtitle": "轻巧的玻璃质感电视桌面",
+      "description": "第三方电视桌面，只放常用应用和继续观看：没有广告、推荐位和账号。玻璃质感卡片，可用航拍动态壁纸、每日图片或 U 盘照片当背景，还能重映射遥控器按键。安装包不到 1 MB，需要安卓 8 及以上。",
+      "supports": ["remote"],
+      "include": "^Plume-[0-9.]+\\.apk$"
     }
   ],
   "featured": [
