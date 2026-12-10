@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/papeelee700/xingxuan-tv/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/papeelee700/xingxuan-tv?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=0a84ff"></a>
   <img alt="Android TV 8.0+" src="https://img.shields.io/badge/Android%20TV-8.0%2B-34c759">
-  <img alt="86 款精选应用" src="https://img.shields.io/badge/%E7%B2%BE%E9%80%89%E5%BA%94%E7%94%A8-86%20%E6%AC%BE-ff9f0a">
+  <img alt="88 款精选应用" src="https://img.shields.io/badge/%E7%B2%BE%E9%80%89%E5%BA%94%E7%94%A8-88%20%E6%AC%BE-ff9f0a">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-8e8e93"></a>
 </p>
 
@@ -39,7 +39,7 @@ GitHub 上藏着一大批好玩的电视应用：没有广告的 YouTube 和 B �
 
 ## 为什么用星选 TV
 
-- **86 款精挑细选**：每款都有中文简介、截图和分类，8 个专题合集，还有 GitHub Star 排行和最近更新。
+- **88 款精挑细选**：每款都有中文简介、截图和分类，8 个专题合集，还有 GitHub Star 排行和最近更新。
 - **一键安装，自动更新**：自动挑对 CPU 架构的安装包，下载、校验、安装一气呵成；装过的应用出了新版本会提醒你。
 - **国内也下得动**：默认走加速镜像，下载后按 GitHub 提供的 SHA-256 逐字节校验，镜像没法掉包。
 - **原汁原味的开源应用**：安装包直接来自各项目自己的 GitHub Releases，星选 TV 不修改、不二次打包。
